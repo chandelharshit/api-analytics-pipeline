@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Two outputs:
+    1. Console        -> normal readable Spring logs (startup messages etc.)
+    2. api-logs.json  -> ONLY the API_ACCESS logger, one clean JSON object per line (JSON Lines)
+
+  The JSON file is what we upload to Databricks.
+-->
+<configuration>
+
+    <include resource="org/springframework/boot/logging/logback/defaults.xml"/>
+    <include resource="org/springframework/boot/logging/logback/console-appender.xml"/>
+
+    <property name="LOG_DIR" value="logs"/>
+
+    <appender name="API_JSON_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_DIR}/api-logs.json</file>
+
+        <!-- Roll over to a new file every 100MB (or daily) so files never get too big -->
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <fileNamePattern>${LOG_DIR}/api-logs-%d{yyyy-MM-dd}.%i.json</fileNamePattern>
+            <maxFileSize>100MB</maxFileSize>
+            <maxHistory>7</maxHistory>
+        </rollingPolicy>
+
+        <!--
+          Composite encoder = we choose exactly which fields appear.
+          Only the "arguments" provider is used, so each line contains ONLY the
+          key-values the filter logs (timestamp, requestId, method, endpoint, status,
+          latencyMs, userId) - no thread name, logger name or level noise.
+        -->
+        <encoder class="net.logstash.logback.encoder.LoggingEventCompositeJsonEncoder">
+            <providers>
+                <arguments/>
+            </providers>
+        </encoder>
+    </appender>
+
+    <!-- additivity=false: access logs go ONLY to the JSON file, not the console -->
+    <logger name="API_ACCESS" level="INFO" additivity="false">
+        <appender-ref ref="API_JSON_FILE"/>
+    </logger>
+
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+    </root>
+
+</configuration>

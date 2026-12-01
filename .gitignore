@@ -1,0 +1,17 @@
+# Java / Maven
+target/
+*.class
+
+# Generated logs and data (too big for Git)
+logs/
+*.json.gz
+data/
+*.jtl
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db

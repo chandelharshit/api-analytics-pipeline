@@ -1,0 +1,11 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: log-generator-service
+  threads:
+    virtual:
+      # Java 21 virtual threads: Thread.sleep() in the simulator no longer blocks an OS thread,
+      # so the app can handle thousands of slow requests at once during the JMeter load test.
+      enabled: true
