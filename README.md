@@ -4,6 +4,10 @@ An end-to-end data pipeline on **Databricks** that processes **1.3M+ API request
 
 **Stack:** Python · PySpark · Spark SQL · Databricks (Serverless, Unity Catalog, Jobs, AI/BI Dashboards) · Delta Lake · Spring Boot · JMeter
 
+![Dashboard](dashboard/jobs.png)
+
+
+
 ![Dashboard](dashboard/dashboard.png)
 
 ---
