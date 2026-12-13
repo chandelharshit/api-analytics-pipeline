@@ -4,8 +4,6 @@ An end-to-end data pipeline on **Databricks** that processes **1.3M+ API request
 
 **Stack:** Python · PySpark · Spark SQL · Databricks (Serverless, Unity Catalog, Jobs, AI/BI Dashboards) · Delta Lake · Spring Boot · JMeter
 
-![Dashboard](dashboard/Jobs.png)
-
 
 
 ![Dashboard](dashboard/dashboard.png)
@@ -26,7 +24,7 @@ flowchart LR
 
 **Orchestration:** a Databricks Job with 3 dependent notebook tasks on Serverless compute, `bronze → silver → gold`, scheduled daily. If a task fails, the downstream tasks don't run. One full run takes about 1 min 20 s.
 
-![Job run](dashboard/job.png)
+![Dashboard](dashboard/Jobs.png)
 
 ## Data sources
 
